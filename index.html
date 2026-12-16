@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pendientes</title>
+<meta name="claude:search" content="Lista de pendientes gamificada para estudiar. Cada tarea da XP, subes de nivel y mantienes una racha diaria. Tiene vista de hoy y de la semana, tareas semanales o de una fecha, repasos espaciados 1-3-7 y un planificador con IA que crea tareas desde un pedido o una foto del horario. Parecida a Habitica o Todoist.">
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--tx:#14181d;--mu:#667180;--ac:#0d9488;--ac2:#fff;--in:#e6eaee;--wa:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1216;--card:#171c22;--tx:#eef2f6;--mu:#8a94a3;--ac:#2dd4bf;--ac2:#0f1216;--in:#232b34;--wa:#fbbf24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1216;--card:#171c22;--tx:#eef2f6;--mu:#8a94a3;--ac:#2dd4bf;--ac2:#0f1216;--in:#232b34;--wa:#fbbf24;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:Roboto,"Segoe UI",system-ui,sans-serif;max-width:560px;margin:0 auto;padding:10px}
+.card{background:var(--card);border-radius:14px;padding:12px}
+#st{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+#nv{font-size:56px;font-weight:700;color:var(--ac);line-height:1;text-align:center}
+.mu{color:var(--mu);font-size:13px}
+.bar{height:8px;background:var(--in);border-radius:4px;overflow:hidden;margin:4px 0}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s}
+#st>div:last-child{flex:1;min-width:0}
+#rc{color:var(--wa);font-weight:700;margin-top:4px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:6px;flex-wrap:wrap}
+#ti{font-size:20px;font-weight:700}
+button,input,select,textarea{font:inherit;color:var(--tx);background:var(--in);border:0;border-radius:10px;padding:9px 12px}
+button{min-height:40px}
+.pr{background:var(--ac);color:var(--ac2);font-weight:700}
+form{display:none;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+form input[type=text]{flex:1;min-width:140px}
+textarea{width:100%}
+label{font-size:14px;display:flex;align-items:center;gap:4px}
+.t{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;margin-bottom:6px;padding:8px}
+.c{width:44px;height:44px;flex:none;border:2px solid var(--ac);border-radius:50%;background:transparent;padding:0;font-size:22px;color:var(--ac2)}
+.h{width:44px;flex:none;color:var(--mu);font-size:13px}
+.n{flex:1;min-width:0;word-wrap:break-word}
+.x{background:transparent;color:var(--mu);padding:6px 10px}
+.ok{opacity:.55}.ok .c{background:var(--ac)}.ok .n{text-decoration:line-through}
+.g{margin:10px 2px 4px;color:var(--ac);font-weight:700}
+.v{text-align:center;color:var(--mu);margin:24px 0}
+#av{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:var(--ac);color:var(--ac2);font-weight:700;font-size:28px;padding:14px 22px;border-radius:16px;display:none;text-align:center;z-index:5}
+#md{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#md .card{max-width:420px;width:100%;max-height:80%;display:flex;flex-direction:column;gap:10px}
+#mt{white-space:pre-wrap;overflow-y:auto;font-size:15px}
+#mb{display:flex;gap:8px;justify-content:flex-end}
+</style></head><body>
+<div class="card" id="st">
+  <div><div class="mu">NIVEL</div><div id="nv">1</div></div>
+  <div><div id="rg" style="font-weight:700"></div>
+   <div class="bar"><i id="bx"></i></div><div class="mu" id="xp"></div>
+   <div class="bar"><i id="bd"></i></div><div class="mu" id="di"></div>
+   <div id="rc"></div></div>
+</div>
+<header><span id="ti">Hoy</span>
+ <span><button id="se">Semana</button> <button id="ia" hidden>IA</button> <button id="ma" class="pr">+ Añadir</button></span></header>
+<form id="fo">
+  <input id="ho" type="time"><input id="tx" type="text" maxlength="80" placeholder="Nueva tarea">
+  <select id="va"><option value="10">Fácil 10 XP</option><option value="20">Media 20 XP</option><option value="30">Difícil 30 XP</option></select>
+  <label>Solo el día <input id="fe" type="date"></label>
+  <label><input id="re" type="checkbox"> Repaso 1-3-7</label>
+  <div id="dd" style="display:flex;gap:8px;flex-wrap:wrap;width:100%"></div>
+  <button type="submit" class="pr">Guardar</button>
+</form>
+<form id="fi">
+  <textarea id="pe" maxlength="1500" rows="3" placeholder="Ej: el viernes tengo examen de tejido muscular, arma mi plan"></textarea>
+  <label id="hl" hidden>Foto de tu horario (opcional) <input id="hf" type="file" accept="image/*"></label>
+  <button type="submit" id="en" class="pr">Crear tareas</button>
+</form>
+<div id="li"></div>
+<div id="av"></div>
+<div id="md"><div class="card"><div id="mt"></div><div id="mb"><button id="no">Cancelar</button><button id="si" class="pr">Aceptar</button></div></div></div>
+<script>
+(function(){
+var K="pendientes-v1",XP=10,PN=100,D=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
+var R=["Novato","Aprendiz","Estudiante","Ayudante","Interno","Residente","Especialista","Maestro"];
+var $=function(i){return document.getElementById(i)};
+var d={tareas:[
+ {id:"e1",hora:"07:00",texto:"Leer el tema antes de clase",dias:[1,2,3,4,5]},
+ {id:"e2",hora:"18:00",texto:"Resumir lo visto hoy",dias:[1,2,3,4,5]},
+ {id:"e3",hora:"21:00",texto:"Repasar 10 preguntas",dias:[0,1,2,3,4,5,6]}],hechos:{},puntos:{}};
+try{var g=JSON.parse(localStorage.getItem(K));if(g&&g.tareas){d=g;d.hechos=d.hechos||{};d.puntos=d.puntos||{}}}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}
+function dos(n){return(n<10?"0":"")+n}
+function iso(f){return f.getFullYear()+"-"+dos(f.getMonth()+1)+"-"+dos(f.getDate())}
+function ck(f){return f.getFullYear()+"-"+(f.getMonth()+1)+"-"+f.getDate()}
+function total(){var n=0;for(var k in d.hechos)d.hechos[k].forEach(function(id){n+=d.puntos[k+"|"+id]||XP});return n}
+function antes(id,k){for(var x in d.hechos)if(x!==k&&d.hechos[x].indexOf(id)>=0)return true;return false}
+function toca(t,f){return t.fecha?t.fecha<=iso(f)&&!antes(t.id,ck(f)):t.dias.indexOf(f.getDay())>=0}
+function racha(){var f=new Date(),n=0;if(!(d.hechos[ck(f)]||[]).length)f.setDate(f.getDate()-1);
+ while((d.hechos[ck(f)]||[]).length){n++;f.setDate(f.getDate()-1)}return n}
+function el(tag,cls,txt){var e=document.createElement(tag);e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function aviso(t){var a=$("av");a.textContent=t;a.style.display="block";setTimeout(function(){a.style.display="none"},1800)}
+function ask(msg,ok,solo){$("mt").textContent=msg;$("no").style.display=solo?"none":"";$("md").style.display="flex";
+ $("si").onclick=function(){$("md").style.display="none";if(ok)ok()};$("no").onclick=function(){$("md").style.display="none"}}
+var sem=false,serie=0,S=null,foto=null;
+function nueva(t){t.id="t"+Date.now()+"-"+(serie++);d.tareas.push(t)}
+function borrar(id,txt){ask(txt,function(){d.tareas=d.tareas.filter(function(o){return o.id!==id});save();pintar()})}
+function marcar(id){
+ var k=ck(new Date()),h=d.hechos[k]||[],i=h.indexOf(id),n0=Math.floor(total()/PN);
+ var t=d.tareas.filter(function(o){return o.id===id})[0];
+ if(i>=0){h.splice(i,1);delete d.puntos[k+"|"+id];
+  d.tareas=d.tareas.filter(function(o){return o.origen!==k+"|"+id||antes(o.id,"")})}
+ else{h.push(id);d.puntos[k+"|"+id]=t.xp||XP;
+  if(t.repaso)[1,3,7].forEach(function(n){var f=new Date();f.setDate(f.getDate()+n);
+   nueva({hora:t.hora,texto:"Repasar ("+n+" día"+(n>1?"s":"")+"): "+t.texto,fecha:iso(f),dias:[],xp:10,origen:k+"|"+id})})}
+ d.hechos[k]=h;save();pintar();
+ var n1=Math.floor(total()/PN);
+ if(n1>n0)aviso("¡Subiste al nivel "+(n1+1)+"!");else if(i<0)aviso("+"+(t.xp||XP)+" XP");
+}
+function semana(L){
+ $("ti").textContent="Semana ("+d.tareas.length+")";
+ function grupo(nom,ts){if(!ts.length)return;L.appendChild(el("div","g",nom));
+  ts.sort(function(a,b){return (a.fecha||"")+(a.hora||"99")<(b.fecha||"")+(b.hora||"99")?-1:1});
+  ts.forEach(function(t){var f=el("div","t"),x=el("button","x","✕");
+   x.onclick=function(){borrar(t.id,"¿Borrar esta tarea de todos sus días?")};
+   f.appendChild(el("span","h",t.hora||""));
+   f.appendChild(el("span","n",(t.fecha?t.fecha.slice(8)+"/"+t.fecha.slice(5,7)+" ":"")+t.texto));
+   f.appendChild(x);L.appendChild(f)})}
+ [1,2,3,4,5,6,0].forEach(function(w){grupo(D[w],d.tareas.filter(function(t){return !t.fecha&&t.dias.indexOf(w)>=0}))});
+ grupo("Con fecha",d.tareas.filter(function(t){return t.fecha&&!antes(t.id,"")}));
+}
+function pintar(){
+ var ya=new Date(),k=ck(ya),h=d.hechos[k]||[],L=$("li");L.innerHTML="";
+ var hoy=d.tareas.filter(function(t){return toca(t,ya)});
+ hoy.sort(function(a,b){var x=h.indexOf(a.id)>=0,y=h.indexOf(b.id)>=0;
+  if(x!==y)return x?1:-1;return (a.hora||"99")<(b.hora||"99")?-1:1});
+ if(sem)semana(L);else{
+  $("ti").textContent="Hoy · "+D[ya.getDay()]+" "+ya.getDate();
+  if(!hoy.length)L.appendChild(el("div","v","Nada pendiente hoy"));
+  hoy.forEach(function(t){var ok=h.indexOf(t.id)>=0,f=el("div","t"+(ok?" ok":""));
+   var c=el("button","c",ok?"✓":""),x=el("button","x","✕");
+   c.onclick=function(){marcar(t.id)};x.onclick=function(){borrar(t.id,"¿Borrar esta tarea?")};
+   f.appendChild(c);f.appendChild(el("span","h",t.hora||""));
+   f.appendChild(el("span","n",t.texto+(t.repaso?" ↻":"")+" · "+(t.xp||XP)+" XP"+(t.fecha&&t.fecha<iso(ya)?" (atrasada)":"")));
+   f.appendChild(x);L.appendChild(f)})}
+ $("se").textContent=sem?"Hoy":"Semana";
+ var p=total(),n=Math.floor(p/PN)+1,ls=hoy.filter(function(t){return h.indexOf(t.id)>=0}).length,r=racha();
+ $("nv").textContent=n;$("rg").textContent=R[Math.min(n-1,R.length-1)];
+ $("bx").style.width=(p%PN)+"%";$("xp").textContent=(p%PN)+" / "+PN+" XP";
+ $("bd").style.width=(hoy.length?100*ls/hoy.length:0)+"%";$("di").textContent=ls+" de "+hoy.length+" hoy";
+ $("rc").textContent="Racha: "+r+(r===1?" día":" días");
+}
+[1,2,3,4,5,6,0].forEach(function(w){var l=document.createElement("label"),c=document.createElement("input");
+ c.type="checkbox";c.value=w;c.checked=w===new Date().getDay();l.appendChild(c);l.appendChild(document.createTextNode(D[w]));$("dd").appendChild(l)});
+function abrir(id){["fo","fi"].forEach(function(n){var f=$(n);f.style.display=n===id&&f.style.display!=="flex"?"flex":"none"})}
+$("se").onclick=function(){sem=!sem;pintar()};
+$("ma").onclick=function(){abrir("fo")};
+$("ia").onclick=function(){abrir("fi")};
+$("fo").onsubmit=function(e){e.preventDefault();
+ var tx=$("tx").value.trim(),fe=$("fe").value;
+ var ds=[].slice.call($("dd").querySelectorAll("input")).filter(function(c){return c.checked}).map(function(c){return +c.value});
+ if(!tx||!(fe||ds.length)){aviso("Falta texto o día");return}
+ nueva({hora:$("ho").value,texto:tx,fecha:fe,dias:fe?[]:ds,xp:+$("va").value,repaso:$("re").checked});
+ $("tx").value="";$("fe").value="";$("re").checked=false;abrir("");save();pintar()};
+function limpiar(a){if(!Array.isArray(a))return[];
+ return a.slice(0,30).map(function(t){if(!t||typeof t!=="object")return null;
+  var tx=String(t.texto||"").trim().slice(0,80),ds=Array.isArray(t.dias)?t.dias.filter(function(x){return Number.isInteger(x)&&x>=0&&x<=6}):[];
+  var fe=/^\d{4}-\d{2}-\d{2}$/.test(t.fecha||"")?t.fecha:"",ho=String(t.hora||"").slice(0,5);
+  if(!/^\d\d:\d\d$/.test(ho))ho="";
+  if(!tx||!(fe||ds.length))return null;
+  return{texto:tx,hora:ho,fecha:fe,dias:fe?[]:ds,xp:[10,20,30].indexOf(t.xp)>=0?t.xp:10,repaso:t.repaso===true}}).filter(Boolean)}
+$("hf").onchange=function(){foto=this.files[0]||null};
+$("fi").onsubmit=function(e){e.preventDefault();
+ var p=$("pe").value.trim(),b=$("en");if(!p||!S)return;
+ b.disabled=true;b.textContent="Pensando...";
+ var h=new Date();
+ var ins="Eres un planificador de estudio. Responde solo un arreglo JSON de tareas, cada una: {\"texto\": string corto en español, \"hora\": \"HH:MM\" o \"\", \"fecha\": \"AAAA-MM-DD\" si ocurre una sola vez o \"\", \"dias\": [0=domingo..6=sábado] si es semanal o [], \"xp\": 10, 20 o 30, \"repaso\": true solo si es estudiar un tema nuevo}. Máximo 15 tareas. No inventes clases ni fechas de examen que no te hayan dado. Hoy es "+iso(h)+" (día "+h.getDay()+"). Pedido: "+p;
+ S.json(ins,foto?{images:[foto],cache:false}:{cache:false}).then(function(r){
+  var ts=limpiar(r);if(!ts.length){ask("La IA no devolvió tareas. Da más detalles.",null,true);return}
+  var res=ts.map(function(t){return "• "+(t.fecha||t.dias.map(function(x){return D[x]}).join(","))+" "+t.hora+" "+t.texto}).join("\n");
+  ask("¿Añadir estas "+ts.length+" tareas?\n\n"+res,function(){ts.forEach(nueva);$("pe").value="";abrir("");sem=true;save();pintar()})
+ }).catch(function(er){ask("No se pudo crear el plan"+(er&&er.code==="rate_limited"?": espera un momento.":"."),null,true)})
+ .then(function(){b.disabled=false;b.textContent="Crear tareas"})};
+if(window.claude&&claude.use)claude.use("sample").then(function(s){if(!s)return;S=s;$("ia").hidden=false;
+ if(s.limits)s.limits().then(function(l){if(l&&l.images)$("hl").hidden=false}).catch(function(){})}).catch(function(){});
+pintar();setInterval(pintar,60000);
+})();
+</script></body></html>
