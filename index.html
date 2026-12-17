@@ -1,174 +1,351 @@
-<!doctype html>
-<html lang="es"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Brawl Draft Pro – Asistente de Competitivo</title>
+<meta name="claude:search" content="Asistente de draft competitivo de Brawl Stars. Eliges modo, mapa y tu turno, registras picks y baneos, y sugiere brawlers, baneos y la probabilidad estimada de ganar anticipando las respuestas del rival.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pendientes</title>
-<meta name="claude:search" content="Lista de pendientes gamificada para estudiar. Cada tarea da XP, subes de nivel y mantienes una racha diaria. Tiene vista de hoy y de la semana, tareas semanales o de una fecha, repasos espaciados 1-3-7 y un planificador con IA que crea tareas desde un pedido o una foto del horario. Parecida a Habitica o Todoist.">
 <style>
-:root{--bg:#f3f5f7;--card:#fff;--tx:#14181d;--mu:#667180;--ac:#0d9488;--ac2:#fff;--in:#e6eaee;--wa:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1216;--card:#171c22;--tx:#eef2f6;--mu:#8a94a3;--ac:#2dd4bf;--ac2:#0f1216;--in:#232b34;--wa:#fbbf24;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1216;--card:#171c22;--tx:#eef2f6;--mu:#8a94a3;--ac:#2dd4bf;--ac2:#0f1216;--in:#232b34;--wa:#fbbf24;color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font-family:Roboto,"Segoe UI",system-ui,sans-serif;max-width:560px;margin:0 auto;padding:10px}
-.card{background:var(--card);border-radius:14px;padding:12px}
-#st{display:flex;gap:14px;align-items:center;margin-bottom:10px}
-#nv{font-size:56px;font-weight:700;color:var(--ac);line-height:1;text-align:center}
-.mu{color:var(--mu);font-size:13px}
-.bar{height:8px;background:var(--in);border-radius:4px;overflow:hidden;margin:4px 0}
-.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s}
-#st>div:last-child{flex:1;min-width:0}
-#rc{color:var(--wa);font-weight:700;margin-top:4px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:6px;flex-wrap:wrap}
-#ti{font-size:20px;font-weight:700}
-button,input,select,textarea{font:inherit;color:var(--tx);background:var(--in);border:0;border-radius:10px;padding:9px 12px}
-button{min-height:40px}
-.pr{background:var(--ac);color:var(--ac2);font-weight:700}
-form{display:none;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-form input[type=text]{flex:1;min-width:140px}
-textarea{width:100%}
-label{font-size:14px;display:flex;align-items:center;gap:4px}
-.t{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;margin-bottom:6px;padding:8px}
-.c{width:44px;height:44px;flex:none;border:2px solid var(--ac);border-radius:50%;background:transparent;padding:0;font-size:22px;color:var(--ac2)}
-.h{width:44px;flex:none;color:var(--mu);font-size:13px}
-.n{flex:1;min-width:0;word-wrap:break-word}
-.x{background:transparent;color:var(--mu);padding:6px 10px}
-.ok{opacity:.55}.ok .c{background:var(--ac)}.ok .n{text-decoration:line-through}
-.g{margin:10px 2px 4px;color:var(--ac);font-weight:700}
-.v{text-align:center;color:var(--mu);margin:24px 0}
-#av{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:var(--ac);color:var(--ac2);font-weight:700;font-size:28px;padding:14px 22px;border-radius:16px;display:none;text-align:center;z-index:5}
-#md{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
-#md .card{max-width:420px;width:100%;max-height:80%;display:flex;flex-direction:column;gap:10px}
-#mt{white-space:pre-wrap;overflow-y:auto;font-size:15px}
-#mb{display:flex;gap:8px;justify-content:flex-end}
-</style></head><body>
-<div class="card" id="st">
-  <div><div class="mu">NIVEL</div><div id="nv">1</div></div>
-  <div><div id="rg" style="font-weight:700"></div>
-   <div class="bar"><i id="bx"></i></div><div class="mu" id="xp"></div>
-   <div class="bar"><i id="bd"></i></div><div class="mu" id="di"></div>
-   <div id="rc"></div></div>
+:root{--bg:#f4f1ea;--card:#fff;--tx:#1b1b24;--mut:#6b6b7a;--bd:#ddd8cc;--ac:#ff9f0a;--bl:#2f7bff;--rd:#ef4444;--gr:#16a34a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14141c;--card:#1f1f2b;--tx:#f2f2f7;--mut:#9a9aae;--bd:#34344a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14141c;--card:#1f1f2b;--tx:#f2f2f7;--mut:#9a9aae;--bd:#34344a;color-scheme:dark}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px;max-width:640px;margin-inline:auto}
+h1{font-size:20px;margin:4px 0 2px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 8px}
+.sub{color:var(--mut);font-size:12px;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:7px 10px;cursor:pointer}
+button.on{background:var(--ac);color:#111;border-color:var(--ac);font-weight:600}
+button.b.on{background:var(--bl);color:#fff;border-color:var(--bl)}button.r.on{background:var(--rd);color:#fff;border-color:var(--rd)}
+.lbl{font-size:12px;color:var(--mut);margin:8px 0 4px}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.team{border-radius:12px;padding:8px;border:2px solid var(--bd)}
+.team.b{border-color:var(--bl)}.team.r{border-color:var(--rd)}
+.team h3{margin:0 0 6px;font-size:14px}.team.b h3{color:var(--bl)}.team.r h3{color:var(--rd)}
+.slot{display:flex;align-items:center;gap:6px;width:100%;margin-bottom:5px;min-height:42px;text-align:left}
+.slot.act{outline:3px solid var(--ac)}.slot small{color:var(--mut)}
+.tile{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;color:#fff;font-weight:700;font-size:12px;flex:none}
+.sug{display:flex;gap:8px;align-items:center;width:100%;text-align:left;margin-bottom:6px}
+.sug.dis{cursor:default;opacity:.92}
+.sug .sc{margin-left:auto;font-weight:700;color:var(--gr);white-space:nowrap}.sug .rs{font-size:11px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.g{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;font-size:11px;text-align:center}
+.g .tile{width:36px;height:36px}.g.used{opacity:.3;pointer-events:none}.g.ban{opacity:.4;text-decoration:line-through}
+input{font:inherit;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin-bottom:6px}
+.bar{display:flex;height:34px;border-radius:10px;overflow:hidden;font-weight:700;color:#fff}
+.bar div{display:flex;align-items:center;justify-content:center;transition:width .4s;min-width:0;overflow:hidden;white-space:nowrap}
+.note{font-size:11px;color:var(--mut)}
+.pill{font-size:10px;padding:1px 6px;border-radius:99px;background:var(--bd);color:var(--tx)}
+.g.locked{opacity:.4}
+.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);margin:0 4px 4px 0}
+.chip.ok{border-color:var(--gr);color:var(--gr)}.chip.no{border-color:var(--rd);color:var(--rd)}.chip.hit{border-color:var(--ac);color:var(--ac)}
+.banb small{display:block;font-size:10px;font-weight:400;opacity:.8}
+details.card summary{cursor:pointer;font-weight:600}details.card ul{margin:8px 0 0;padding-left:18px;font-size:13px}details.card li{margin-bottom:4px}
+.hint{font-size:12px;margin:6px 0 0;padding:6px 8px;border-radius:8px;background:var(--bg);border:1px dashed var(--ac)}
+.br{display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid var(--bd);padding:3px 0}.br b.p{color:var(--gr)}.br b.n{color:var(--rd)}
+</style>
+</head>
+<body>
+<h1>🎮 Brawl Draft Pro</h1>
+<div class="sub">Draft 1-2-2-1 · Legendario+ (Brawl Time Ninja, 16 dic 2026), guías de draft y tu colección nivel 11 · v3: roles por modo, anticipa las respuestas del rival y baneos inteligentes</div>
+
+<div class="card">
+  <h2>1 · Modo y mapa</h2>
+  <div class="row" id="modes"></div>
+  <div class="lbl">Mapa</div><div class="row" id="maps"></div>
+  <div class="lbl">Tu equipo</div>
+  <div class="row"><button class="b" id="mB" onclick="S.mine='B';R()">🔵 Azul</button><button class="r" id="mR" onclick="S.mine='R';R()">🔴 Rojo</button></div>
+  <div class="lbl">¿Cuál de los 3 picks de tu equipo eres tú?</div>
+  <div class="row"><button id="me0" onclick="S.me=0;R()">1.º</button><button id="me1" onclick="S.me=1;R()">2.º</button><button id="me2" onclick="S.me=2;R()">3.º</button></div>
+  <div class="lbl">Primer pick</div>
+  <div class="row"><button class="b" id="fB" onclick="setFirst('B')">🔵 Azul</button><button class="r" id="fR" onclick="setFirst('R')">🔴 Rojo</button></div>
 </div>
-<header><span id="ti">Hoy</span>
- <span><button id="se">Semana</button> <button id="ia" hidden>IA</button> <button id="ma" class="pr">+ Añadir</button></span></header>
-<form id="fo">
-  <input id="ho" type="time"><input id="tx" type="text" maxlength="80" placeholder="Nueva tarea">
-  <select id="va"><option value="10">Fácil 10 XP</option><option value="20">Media 20 XP</option><option value="30">Difícil 30 XP</option></select>
-  <label>Solo el día <input id="fe" type="date"></label>
-  <label><input id="re" type="checkbox"> Repaso 1-3-7</label>
-  <div id="dd" style="display:flex;gap:8px;flex-wrap:wrap;width:100%"></div>
-  <button type="submit" class="pr">Guardar</button>
-</form>
-<form id="fi">
-  <textarea id="pe" maxlength="1500" rows="3" placeholder="Ej: el viernes tengo examen de tejido muscular, arma mi plan"></textarea>
-  <label id="hl" hidden>Foto de tu horario (opcional) <input id="hf" type="file" accept="image/*"></label>
-  <button type="submit" id="en" class="pr">Crear tareas</button>
-</form>
-<div id="li"></div>
-<div id="av"></div>
-<div id="md"><div class="card"><div id="mt"></div><div id="mb"><button id="no">Cancelar</button><button id="si" class="pr">Aceptar</button></div></div></div>
+
+<details class="card"><summary>🧠 Reglas de oro del draft (de las guías)</summary><ul>
+<li><b>First pick:</b> brawler fuerte del meta y difícil de counterear. Evita asesinos, lanzadores y tanques al inicio salvo que el mapa lo pida.</li>
+<li><b>Last pick:</b> aprovecha lo que el rival no preparó: sin rompemuros entra un lanzador; sin antitanque entran tanques y asesinos. No regales un last pick gratis.</li>
+<li><b>Baneos:</b> si tienes first pick, banea los last picks fuertes (lanzadores, asesinos); si tienes last pick, banea los first picks del meta y del mapa. Banea también lo que tu equipo no tiene subido.</li>
+<li><b>Es ajedrez:</b> arma tu comp para neutralizar el last pick rival y fuérzalo a elegir otra cosa.</li>
+<li><b>Modos agresivos:</b> lleva siempre un brawler de presión/remontada; una hiper bien usada gira la partida aunque te counteren.</li>
+<li><b>Atraco:</b> gana quien hace más daño a la caja. Nunca 3 defensores. Brock solo como last pick.</li>
+<li><b>Caza estelar / Noqueo:</b> no vayas con 3 snipers; lleva algo que cruce muros y respuesta a asesinos/lanzadores. Cuida a Edgar.</li>
+<li><b>Orden:</b> si tu mejor brawler es de first pick y te toca tarde (o es last pick y te toca temprano), pide cambiar de turno con un compañero.</li>
+</ul></details>
+
+<div class="card" id="tipCard" style="display:none"></div>
+<div class="card" id="banCard"><h2>🚫 Baneos recomendados</h2><div id="banTip" class="note" style="margin-bottom:8px"></div><div class="row" id="banList"></div><div class="lbl">Más baneados en Legendario+</div><div class="row" id="banG"></div><div class="row" style="margin-top:8px"><button onclick="proBan()">Aplicar los 3 primeros</button><button onclick="S.bans=new Set();R()">Quitar baneos</button></div></div>
+
+<div class="card">
+  <h2>2 · Draft</h2><div id="turns" style="margin-bottom:8px;font-size:13px"></div>
+  <div class="teams"><div class="team b" id="tb"></div><div class="team r" id="tr"></div></div>
+  <div id="proj"></div>
+  <div class="note" style="margin-top:6px">Toca un espacio lleno para borrarlo (y los picks siguientes).</div>
+</div>
+
+<div class="card" id="planCard"></div>
+<div class="card" id="result" style="display:none"></div>
+
+<div class="card" id="sugCard">
+  <h2 id="sugT">Sugerencias</h2><div id="sug"></div><div id="thr"></div>
+</div>
+
+<div class="card">
+  <h2>3 · Elegir brawler</h2>
+  <div id="msg" role="status" style="color:var(--rd)"></div><input id="q" placeholder="Buscar brawler…" oninput="S.q=this.value;G()">
+  <div class="row" id="cls" style="margin-bottom:8px"></div>
+  <div class="row" style="margin-bottom:8px"><button id="banB" onclick="S.ban=!S.ban;R()">🚫 Modo ban</button><button onclick="undo()">↩ Deshacer</button><button onclick="reset()">↺ Reiniciar</button><button id="onlyB" onclick="S.only=!S.only;R()">Ver solo los míos (<span id="cnt"></span>)</button><button id="colB" onclick="S.col=!S.col;R()">✏️ Editar mi colección</button></div>
+  <div class="grid" id="grid"></div>
+</div>
+<div class="note">Es una estimación: combina fuerza en el meta Legendario+, baneos, mapa, counters, roles del modo y las respuestas probables del rival. No garantiza ganar; juega lo que domines.</div>
+
 <script>
-(function(){
-var K="pendientes-v1",XP=10,PN=100,D=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"];
-var R=["Novato","Aprendiz","Estudiante","Ayudante","Interno","Residente","Especialista","Maestro"];
-var $=function(i){return document.getElementById(i)};
-var d={tareas:[
- {id:"e1",hora:"07:00",texto:"Leer el tema antes de clase",dias:[1,2,3,4,5]},
- {id:"e2",hora:"18:00",texto:"Resumir lo visto hoy",dias:[1,2,3,4,5]},
- {id:"e3",hora:"21:00",texto:"Repasar 10 preguntas",dias:[0,1,2,3,4,5,6]}],hechos:{},puntos:{}};
-try{var g=JSON.parse(localStorage.getItem(K));if(g&&g.tareas){d=g;d.hechos=d.hechos||{};d.puntos=d.puntos||{}}}catch(e){}
-function save(){try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}}
-function dos(n){return(n<10?"0":"")+n}
-function iso(f){return f.getFullYear()+"-"+dos(f.getMonth()+1)+"-"+dos(f.getDate())}
-function ck(f){return f.getFullYear()+"-"+(f.getMonth()+1)+"-"+f.getDate()}
-function total(){var n=0;for(var k in d.hechos)d.hechos[k].forEach(function(id){n+=d.puntos[k+"|"+id]||XP});return n}
-function antes(id,k){for(var x in d.hechos)if(x!==k&&d.hechos[x].indexOf(id)>=0)return true;return false}
-function toca(t,f){return t.fecha?t.fecha<=iso(f)&&!antes(t.id,ck(f)):t.dias.indexOf(f.getDay())>=0}
-function racha(){var f=new Date(),n=0;if(!(d.hechos[ck(f)]||[]).length)f.setDate(f.getDate()-1);
- while((d.hechos[ck(f)]||[]).length){n++;f.setDate(f.getDate()-1)}return n}
-function el(tag,cls,txt){var e=document.createElement(tag);e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
-function aviso(t){var a=$("av");a.textContent=t;a.style.display="block";setTimeout(function(){a.style.display="none"},1800)}
-function ask(msg,ok,solo){$("mt").textContent=msg;$("no").style.display=solo?"none":"";$("md").style.display="flex";
- $("si").onclick=function(){$("md").style.display="none";if(ok)ok()};$("no").onclick=function(){$("md").style.display="none"}}
-var sem=false,serie=0,S=null,foto=null;
-function nueva(t){t.id="t"+Date.now()+"-"+(serie++);d.tareas.push(t)}
-function borrar(id,txt){ask(txt,function(){d.tareas=d.tareas.filter(function(o){return o.id!==id});save();pintar()})}
-function marcar(id){
- var k=ck(new Date()),h=d.hechos[k]||[],i=h.indexOf(id),n0=Math.floor(total()/PN);
- var t=d.tareas.filter(function(o){return o.id===id})[0];
- if(i>=0){h.splice(i,1);delete d.puntos[k+"|"+id];
-  d.tareas=d.tareas.filter(function(o){return o.origen!==k+"|"+id||antes(o.id,"")})}
- else{h.push(id);d.puntos[k+"|"+id]=t.xp||XP;
-  if(t.repaso)[1,3,7].forEach(function(n){var f=new Date();f.setDate(f.getDate()+n);
-   nueva({hora:t.hora,texto:"Repasar ("+n+" día"+(n>1?"s":"")+"): "+t.texto,fecha:iso(f),dias:[],xp:10,origen:k+"|"+id})})}
- d.hechos[k]=h;save();pintar();
- var n1=Math.floor(total()/PN);
- if(n1>n0)aviso("¡Subiste al nivel "+(n1+1)+"!");else if(i<0)aviso("+"+(t.xp||XP)+" XP");
-}
-function semana(L){
- $("ti").textContent="Semana ("+d.tareas.length+")";
- function grupo(nom,ts){if(!ts.length)return;L.appendChild(el("div","g",nom));
-  ts.sort(function(a,b){return (a.fecha||"")+(a.hora||"99")<(b.fecha||"")+(b.hora||"99")?-1:1});
-  ts.forEach(function(t){var f=el("div","t"),x=el("button","x","✕");
-   x.onclick=function(){borrar(t.id,"¿Borrar esta tarea de todos sus días?")};
-   f.appendChild(el("span","h",t.hora||""));
-   f.appendChild(el("span","n",(t.fecha?t.fecha.slice(8)+"/"+t.fecha.slice(5,7)+" ":"")+t.texto));
-   f.appendChild(x);L.appendChild(f)})}
- [1,2,3,4,5,6,0].forEach(function(w){grupo(D[w],d.tareas.filter(function(t){return !t.fecha&&t.dias.indexOf(w)>=0}))});
- grupo("Con fecha",d.tareas.filter(function(t){return t.fecha&&!antes(t.id,"")}));
-}
-function pintar(){
- var ya=new Date(),k=ck(ya),h=d.hechos[k]||[],L=$("li");L.innerHTML="";
- var hoy=d.tareas.filter(function(t){return toca(t,ya)});
- hoy.sort(function(a,b){var x=h.indexOf(a.id)>=0,y=h.indexOf(b.id)>=0;
-  if(x!==y)return x?1:-1;return (a.hora||"99")<(b.hora||"99")?-1:1});
- if(sem)semana(L);else{
-  $("ti").textContent="Hoy · "+D[ya.getDay()]+" "+ya.getDate();
-  if(!hoy.length)L.appendChild(el("div","v","Nada pendiente hoy"));
-  hoy.forEach(function(t){var ok=h.indexOf(t.id)>=0,f=el("div","t"+(ok?" ok":""));
-   var c=el("button","c",ok?"✓":""),x=el("button","x","✕");
-   c.onclick=function(){marcar(t.id)};x.onclick=function(){borrar(t.id,"¿Borrar esta tarea?")};
-   f.appendChild(c);f.appendChild(el("span","h",t.hora||""));
-   f.appendChild(el("span","n",t.texto+(t.repaso?" ↻":"")+" · "+(t.xp||XP)+" XP"+(t.fecha&&t.fecha<iso(ya)?" (atrasada)":"")));
-   f.appendChild(x);L.appendChild(f)})}
- $("se").textContent=sem?"Hoy":"Semana";
- var p=total(),n=Math.floor(p/PN)+1,ls=hoy.filter(function(t){return h.indexOf(t.id)>=0}).length,r=racha();
- $("nv").textContent=n;$("rg").textContent=R[Math.min(n-1,R.length-1)];
- $("bx").style.width=(p%PN)+"%";$("xp").textContent=(p%PN)+" / "+PN+" XP";
- $("bd").style.width=(hoy.length?100*ls/hoy.length:0)+"%";$("di").textContent=ls+" de "+hoy.length+" hoy";
- $("rc").textContent="Racha: "+r+(r===1?" día":" días");
-}
-[1,2,3,4,5,6,0].forEach(function(w){var l=document.createElement("label"),c=document.createElement("input");
- c.type="checkbox";c.value=w;c.checked=w===new Date().getDay();l.appendChild(c);l.appendChild(document.createTextNode(D[w]));$("dd").appendChild(l)});
-function abrir(id){["fo","fi"].forEach(function(n){var f=$(n);f.style.display=n===id&&f.style.display!=="flex"?"flex":"none"})}
-$("se").onclick=function(){sem=!sem;pintar()};
-$("ma").onclick=function(){abrir("fo")};
-$("ia").onclick=function(){abrir("fi")};
-$("fo").onsubmit=function(e){e.preventDefault();
- var tx=$("tx").value.trim(),fe=$("fe").value;
- var ds=[].slice.call($("dd").querySelectorAll("input")).filter(function(c){return c.checked}).map(function(c){return +c.value});
- if(!tx||!(fe||ds.length)){aviso("Falta texto o día");return}
- nueva({hora:$("ho").value,texto:tx,fecha:fe,dias:fe?[]:ds,xp:+$("va").value,repaso:$("re").checked});
- $("tx").value="";$("fe").value="";$("re").checked=false;abrir("");save();pintar()};
-function limpiar(a){if(!Array.isArray(a))return[];
- return a.slice(0,30).map(function(t){if(!t||typeof t!=="object")return null;
-  var tx=String(t.texto||"").trim().slice(0,80),ds=Array.isArray(t.dias)?t.dias.filter(function(x){return Number.isInteger(x)&&x>=0&&x<=6}):[];
-  var fe=/^\d{4}-\d{2}-\d{2}$/.test(t.fecha||"")?t.fecha:"",ho=String(t.hora||"").slice(0,5);
-  if(!/^\d\d:\d\d$/.test(ho))ho="";
-  if(!tx||!(fe||ds.length))return null;
-  return{texto:tx,hora:ho,fecha:fe,dias:fe?[]:ds,xp:[10,20,30].indexOf(t.xp)>=0?t.xp:10,repaso:t.repaso===true}}).filter(Boolean)}
-$("hf").onchange=function(){foto=this.files[0]||null};
-$("fi").onsubmit=function(e){e.preventDefault();
- var p=$("pe").value.trim(),b=$("en");if(!p||!S)return;
- b.disabled=true;b.textContent="Pensando...";
- var h=new Date();
- var ins="Eres un planificador de estudio. Responde solo un arreglo JSON de tareas, cada una: {\"texto\": string corto en español, \"hora\": \"HH:MM\" o \"\", \"fecha\": \"AAAA-MM-DD\" si ocurre una sola vez o \"\", \"dias\": [0=domingo..6=sábado] si es semanal o [], \"xp\": 10, 20 o 30, \"repaso\": true solo si es estudiar un tema nuevo}. Máximo 15 tareas. No inventes clases ni fechas de examen que no te hayan dado. Hoy es "+iso(h)+" (día "+h.getDay()+"). Pedido: "+p;
- S.json(ins,foto?{images:[foto],cache:false}:{cache:false}).then(function(r){
-  var ts=limpiar(r);if(!ts.length){ask("La IA no devolvió tareas. Da más detalles.",null,true);return}
-  var res=ts.map(function(t){return "• "+(t.fecha||t.dias.map(function(x){return D[x]}).join(","))+" "+t.hora+" "+t.texto}).join("\n");
-  ask("¿Añadir estas "+ts.length+" tareas?\n\n"+res,function(){ts.forEach(nueva);$("pe").value="";abrir("");sem=true;save();pintar()})
- }).catch(function(er){ask("No se pudo crear el plan"+(er&&er.code==="rate_limited"?": espera un momento.":"."),null,true)})
- .then(function(){b.disabled=false;b.textContent="Crear tareas"})};
-if(window.claude&&claude.use)claude.use("sample").then(function(s){if(!s)return;S=s;$("ia").hidden=false;
- if(s.limits)s.limits().then(function(l){if(l&&l.images)$("hl").hidden=false}).catch(function(){})}).catch(function(){});
-pintar();setInterval(pintar,60000);
-})();
-</script></body></html>
+const CL={T:'Tanque',A:'Asesino',M:'Tirador',R:'Artillero',C:'Controlador',D:'Antitanque',S:'Apoyo'};
+const CC={T:'#b45309',A:'#7c3aed',M:'#0369a1',R:'#be185d',C:'#0f766e',D:'#dc2626',S:'#4d7c0f'};
+const O='TAMRCDS';
+// Matriz de clases antisimétrica (guía GBAB): tanque>asesino, antitanque>tanque/asesino, asesino>tirador/lanzador,
+// controlador>antitanque, tirador y lanzador superan en alcance a antitanque/controlador
+const CM={};O.split('').forEach(a=>{CM[a]={};O.split('').forEach(b=>CM[a][b]=0)});
+[['T','A',1.2],['T','R',1.5],['T','C',1],['T','S',1],['D','T',1.5],['D','A',1.5],['D','S',.5],['A','M',1.5],['A','R',1.5],['A','S',1.5],['M','T',.5],['M','D',1],['M','C',1],['M','S',.5],['R','D',1],['R','C',1],['R','S',1],['C','D',1.5],['C','S',.5]].forEach(([a,b,v])=>{CM[a][b]=v;CM[b][a]=-v});
+const OPEN=new Set(['Campo abierto','Out in the Open','Tiroteo estelar','Ring of Fire','Refugio','Pelota de playa']);
+const CLOSED=new Set(['Layer Cake','Dry Season','Belle\'s Rock','Fénix en llamas','Triple Dribble','Campos furtivos','Palco central','Pinball Dreams','Escondite','Doble filo','Fuerte de gemas','Undermine','Hard Rock Mine','Spiraling Out','Patata caliente','Kaboom Canyon','New Horizons','Dueling Beetles','Estrategias paralelas']);
+const RFIRST=new Set(['Triple Dribble','Pinball Dreams','Belle\'s Rock']);
+const MB={knockout:{M:1,R:.5,C:.5},bounty:{M:1.2,C:.5,R:.3},gemgrab:{C:1,D:.5,S:.5,A:.3},heist:{D:1.2,M:.8},brawlball:{T:1,A:.8,D:.5,C:.3},hotzone:{C:1.2,T:.8,R:.5}};
+const MODES={bounty:['Caza estelar','Tiroteo estelar','Layer Cake','Escondite','Dry Season'],gemgrab:['Atrapagemas','Doble filo','Fuerte de gemas','Hard Rock Mine','Undermine'],knockout:['Noqueo','Belle\'s Rock','Fénix en llamas','New Horizons','Out in the Open'],heist:['Atraco','Bridge Too Far','Kaboom Canyon','Patata caliente','Refugio'],brawlball:['Balón Brawl','Campos furtivos','Palco central','Pinball Dreams','Triple Dribble','Spiraling Out','Pelota de playa'],hotzone:['Zona restringida','Campo abierto','Dueling Beetles','Estrategias paralelas','Ring of Fire']};
+// nombre:clase:ventaja de tier (S+6 A+3 B0 C-3 D-6; ajuste ranked)
+const RAW=`Thunder Frogs:C:7,Vince:D:6.5,Starr Nova:M:6,Damian:A:6,Rey:D:4,Ruby:M:4,Señor P:S:7.6,Jessie:S:7.2,Bo:C:7,Hank:T:6.2,Edgar:A:6,Jacky:T:6,Chuck:C:6,Pearl:D:5,Bolt:M:5,Cosmo:S:3,Rosa:T:4.5,Nori:C:3.5,Juju:C:4,Ollie:T:3,Lou:C:3,Emz:C:4,8-bit:M:4,Doug:S:4,Ash:T:3,Griff:M:3,Glowy:C:3,Clancy:M:3,Nita:D:3,Gale:C:3,Trunk:T:3,R-t:R:4,Mico:A:3,Sirius:S:3,Melodie:A:3.5,Gigi:C:3,El Primo:T:3,Bibi:D:4,Janet:M:3,Najia:M:3,Otis:C:0,Shelly:D:0,Frank:T:0,Larry y Lawrie:C:0,Willow:C:0,Draco:T:0,Chester:D:0,Bull:T:0,Eve:R:0,Tara:C:0,Surge:D:0,Lily:A:0,Buster:T:0,Darryl:T:0,Squeak:R:0,Pam:S:0,Finx:C:0,Bonnie:D:0,Moe:D:0,Sandy:C:0,Carl:D:0,Cordelius:A:0,Colette:M:0,Meg:D:0,Amber:D:0,Charlie:C:0,Alli:A:0,Kenji:A:0,Brock:M:-1,Ziggy:C:0,Wendy:C:0,Sam:D:0,Lola:M:0,Maisie:M:0,Tick:R:0,Fang:A:0,Gus:S:0,Poco:S:0,Spike:D:-1,Sprout:C:0,Grom:R:2,Angelo:M:-3,Mina:C:-3,Meeple:C:-3,Gray:C:-3,Penny:R:-3,Rico:M:-3,Leon:A:-3,Belle:M:-3,Kit:S:-3,Bea:M:-3,Pierce:M:-3,Lumi:M:-3,Mandy:M:-3,Jae-yong:S:-3,Buzz:A:-3,Kaze:A:-3,Stu:A:-3,Piper:M:-4,Shade:A:-3,Ruffs:S:-3,Nani:M:-3,Colt:M:-4,Max:S:-3,Barley:R:-3,Berry:S:-6,Byron:S:-6,Crow:A:-6,Genio:C:-6,Dynamike:R:-6,Mortis:A:-7`;
+const BR={};RAW.split(',').forEach(s=>{const p=s.split(':');BR[p[0]]={c:p[1],a:+p[2]}});
+const NAMES=Object.keys(BR).sort((a,b)=>a.localeCompare(b,'es'));
+// Mejores 3 por mapa (ventaja de victoria en Competitivo)
+const MS={'Campo abierto':{Hank:10,Chuck:8.6,Bo:8.5},'Dueling Beetles':{Bo:9.7,Chuck:6.8,Hank:6.7},'Estrategias paralelas':{Juju:10.6,Hank:10.5,Doug:8.1},
+'Campos furtivos':{Jacky:8,Emz:6.2,Rosa:6},'Palco central':{Jacky:9,'R-t':7.5,Rosa:6.8},'Pinball Dreams':{Jacky:8.7,'R-t':7.9,Bibi:6.1},
+'Fénix en llamas':{Pearl:9.5,'Señor P':8.9,Edgar:8.1},'New Horizons':{'Señor P':8.8,Pearl:8.4,Edgar:7.8},
+'Bridge Too Far':{'8-bit':9,Nori:6.9,Jessie:6.7},'Kaboom Canyon':{Melodie:8.9,Nori:8.5,Bibi:7.9},'Patata caliente':{Bibi:9.7,Nita:9.1,Edgar:9.1}};
+const P=s=>{const a=s.split(';');return{S:a[0].split(','),A:a[1].split(','),B:a[2].split(','),X:a[3].split(',')}};
+const MT={'Campo abierto':P('Starr Nova,Damian,Kenji,Griff,Stu;Crow,8-bit,Meg,Colette,Emz;Bo,Surge,Mina,Finx,Sandy;Starr Nova,Kenji,Stu,Colette,Damian'),
+'Dueling Beetles':P('Damian,Mortis,Bibi,Griff,Bolt;Bo,Finx,Stu,Crow,Kenji;Penny,Colette,Doug,Lou,Berry;Mortis,Stu,Kenji,Colette,Bolt'),
+'Estrategias paralelas':P('Juju,Bibi,Hank,R-t,Doug;Trunk,Kenji,Shade,Larry y Lawrie,Jacky;Barley,Cordelius,Sam,Surge,Berry;Kenji,Stu,Juju,Hank,R-t'),
+'Ring of Fire':P('Bolt,Bo,Crow,Griff,Pierce;Penny,Damian,Chester,Mortis,Lou;Alli,Ruffs,Surge,Emz,Poco;Bolt,Crow,Griff,Mortis,Penny'),
+'Campos furtivos':P('Damian,Jacky,Rosa,Colette;Emz,Nita,Bull,Surge,Trunk;Bibi,Rico,Frank,Ash,Chester;Frank,Colette,Bull,Jacky,Damian'),
+'Palco central':P('Damian,Griff,Jacky,Rosa,Otis;Meg,Bolt,Frank,Maisie,Chester;Buster,Emz,Nita,Bull,Crow;Frank,Chester,Jacky,Otis,Damian'),
+'Pinball Dreams':P('Bolt,Damian,Surge,Chester,Shade;Starr Nova,Colette,Otis,Rico,Meeple;Griff,Stu,Lumi,Barley,Frank;Bolt,Chester,Surge,Stu,Frank'),
+'Triple Dribble':P('Colette,Nori,Damian,Shade,Lumi;Chester,Surge,Hank,Jacky,Willow;Kenji,Bibi,Juju,Bolt,Meg;Colette,Shade,Chester,Kenji,Stu'),
+'Belle\'s Rock':P('Bolt,Brock,Kit,Najia,Sprout;Squeak,Starr Nova,Piper,Ruffs,Grom;Gray,Byron,Tick,Frank,Rico;Bolt,Brock,Piper,Frank,Mortis'),
+'Fénix en llamas':P('Brock,Bolt,Colette,Genio,Buster;Damian,Starr Nova,Kit,Pierce,Meeple;Piper,Najia,Sprout,Mandy,Gray;Colette,Mortis,Piper,Brock,Bolt'),
+'New Horizons':P('Brock,Piper,Genio,Najia,Pierce;Tick,Byron,Kit,Kenji,Sirius;Leon,Edgar,Mortis,Grom,Sprout;Piper,Kenji,Mortis,Brock,Genio'),
+'Out in the Open':P('Brock,Bolt,Kit,Najia,Angelo;Byron,Piper,Pearl,R-t,Pierce;Belle,Gus,Nani,Genio,Leon;Brock,Bolt,Najia,Piper,Mortis'),
+'Bridge Too Far':P('Nani,Piper,Mandy,Colt,Bolt;Melodie,8-bit,Chuck,Eve,Angelo;Mico,Lola,Brock,Pierce,Kaze;Piper,Bolt,Nani,Belle,Colette'),
+'Kaboom Canyon':P('Bolt,Mico,Crow,Colt,Edgar;Colette,Angelo,Chuck,8-bit,Otis;Nita,Finx,Griff,Kaze,Melodie;Bolt,Piper,Colette,Edgar,Darryl'),
+'Patata caliente':P('Berry,Nori,Colt,Colette;Edgar,Nita,Mico,Chuck,Bibi;8-bit,Rico,Barley,Cordelius,Crow;Colette,Edgar,Nita,Berry,Colt'),
+'Refugio':P('Kaze,Colt,Chuck,Lumi,Pierce;Najia,Belle,Otis,Eve,Colette;Brock,Ruffs,Edgar,Melodie,Penny;Chuck,Colt,Kaze,Colette,Otis')};
+const mt=b=>{const m=MT[S.map];return !m?0:m.S.includes(b)?3:m.A.includes(b)?1.5:m.B.includes(b)?.75:0};
+// Counters directos (Brawl Calculator / SpenLC + guías y partidas): ganador:perdedores
+const CT={};('Surge:Edgar;Doug:Edgar;Jacky:Edgar;Shelly:Edgar;Chester:Edgar,Damian;Otis:Edgar,Starr Nova;Griff:Edgar,Colette;Bull:Edgar;Stu:Edgar,Damian,Colette;Edgar:Barley,Belle,Dynamike,Grom,Kit,Larry y Lawrie,Lou,Señor P,Sprout,Squeak,Ziggy;Genio:Señor P;Max:Señor P;Darryl:Señor P;Tick:Señor P;Mortis:Señor P;Bibi:Señor P;Señor P:Bea,Genio,Glowy,Gray,Grom,Gus;Colette:Damian,Bolt,Bonnie,Buster,Dynamike,El Primo,Fang,Frank,Hank,Jacky,Meeple,Meg,Nita,Ollie,Otis,Pam;Cordelius:Damian;Gale:Damian,Bolt;Piper:Damian,Bolt,Starr Nova;Belle:Damian;Damian:Bolt,Starr Nova,Vince;Mandy:Bolt;Charlie:Bolt,Colette;Willow:Bolt;Bolt:Juju;Bea:Colette;Jessie:Colette;Ruffs:Colette;Meeple:Colette;Crow:Colette;Ash:Starr Nova;Buster:Starr Nova;Frank:Starr Nova;Hank:Shade;Jacky:Shade;Trunk:Shade;Otis:Chuck,Bibi;Cordelius:Chuck,Bull,Frank;Gale:Bibi,Bull,El Primo;Chester:Bibi;Eve:Piper,Brock,Nani,Mandy;Penny:Eve;Mortis:Nani,Tick,Sprout,Dynamike,Barley,Penny;Surge:Bull,Frank,El Primo;Spike:Frank,Bull,Edgar,Pearl;Shelly:Frank,El Primo,Darryl;Melodie:Nori;Byron:Piper;Belle:Lou,Pierce;Gray:Piper,Tick,Sprout,Barley;Griff:Melodie;Brock:Rico;Pearl:Nani;Piper:Pearl;Sandy:Tara;Darryl:Sprout,Tick,Barley').split(';').forEach(x=>{const p=x.split(':');CT[p[0]]=(CT[p[0]]||[]).concat(p[1].split(','))});
+const CTR={};Object.keys(CT).forEach(a=>CT[a].forEach(e=>{(CTR[e]=CTR[e]||[]).push(a)}));
+// Tasa de victoria / uso (126M batallas, 0-3000+ trofeos) y baneos en Competitivo (Brawl Time Ninja, dic 2026)
+const WRM={},BN={};'Chuck:56.3:.84:9.7,Hank:55.7:.31:1.4,Bea:55.5:.36:1.1,Señor P:55.3:2.15:24.2,Bolt:55.1:.21:1.5,Bibi:55.1:.69:2.2,Bo:54.7:2.04:8.3,El Primo:54.6:.59:1.5,Edgar:54.5:2.86:42.1,Juju:54.1:.38:2,Emz:53.9:1.81:5.4,Melodie:53.8:2.08:13.7,Rosa:53.7:.18:1.1,Trunk:53.7:.11,Nita:53.6:.28,Ollie:53.4:.16,8-bit:53.3:1.28:6.7,Surge:53.3:4.55:15.8,Ash:53.1:.3:1.3,Pearl:53:1.24:2.4,Willow:52.7:.39:2,Janet:52.4:.6:1.1,Tara:52.2:.34:1.2,Damian:51.9:.09,Angelo:51.8:1.27:6,Thunder Frogs:51.7:1.61:66.3,Jessie:51.7:.29:1.4,Shelly:51.7:.21:1,Eve:51.6:.3:1.3,Doug:51.6:.35:2,Nori:51.5:1.8:22.8,Bull:51.5:.66:2.9,Spike:51.5:3.69:3.9,Kenji:51.4:.32,Lou:51.4:2.47:22.4,Colette:51.3:2.07:6.3,Larry y Lawrie:51.3:.26,Starr Nova:51:.87:1.9,Colt:51:2.83:4.1,R-t:51:.38:1.5,Charlie:50.9:.14,Mortis:50.9:2.32:6.3,Chester:50.7:2.49:6.6,Carl:50.7:1.02:1.4,Sprout:50.6:.67:3.7,Brock:50.6:4.78:17.6,Bonnie:50.5:.3,Leon:50.5:.55:1.4,Rico:50.4:3.25:17,Mandy:50.3:2.76:18.6,Barley:50.3:.39:1.2,Amber:50.3:3.89:19.4,Draco:50.2:.07,Gray:50.1:1.55:2.8,Jacky:50.1:.06,Sandy:50:.1,Vince:49.9:2.79:34.9,Darryl:49.8:.24,Mico:49.8:1.09:10.5,Clancy:49.7:.16,Alli:49.7:.73:6.4,Sirius:49.7:.46:2.5,Buster:49.7:.12,Kaze:49.6:.44:1.3,Piper:49.5:2.43:6,Pam:49.4:.04,Frank:49.2:.19,Glowy:49.1:.16,Mina:48.9:1.05:2,Griff:48.9:2.75:8.2,Finx:48.9:.12,Stu:48.8:1.29:1.8,Lily:48.8:.33:1.7,Belle:48.7:.82:1.5,Max:48.6:.91:1.4,Najia:48.6:1.32:8.7,Gale:48.4:1.19:5.9,Nani:48.3:.93:2.9,Ziggy:48.2:.13,Gus:47.9:1.52:2,Grom:47.9:.18:1.4,Pierce:47.9:1.21:3.8,Maisie:47.8:.13,Fang:47.8:.37,Tick:47.8:.52:6.3,Meg:47.8:.07,Otis:47.6:.92:1.5,Sam:47.6:.03,Penny:47.6:.66:1.8,Gigi:47.6:.65:4,Poco:47.5:.18,Moe:47.4:.36,Lola:47:.06,Jae-yong:47:.05,Squeak:47:1.05:3.5,Buzz:46.8:.35,Genio:46.4:.5,Cordelius:46.3:.44:1.3,Cosmo:46.2:.15,Meeple:45.5:.39,Byron:45.2:.88:1.6,Crow:45.1:.23:1.1,Dynamike:44.7:.32:1.2,Berry:43.9:.38:1.6,Kit:43.7:.22,Ruffs:43.5:.34,Shade:43.2:.32:4,Lumi:42.7:.27,Wendy:40.1:.03'.split(',').forEach(s=>{const p=s.split(':');WRM[p[0]]={w:+p[1],u:+p[2]};if(p[3])BN[p[0]]=+p[3]});
+// Fuerza = victoria (pesa menos con poco uso) + respeto del meta (baneos) + 40% del tier Legendario+
+Object.keys(BR).forEach(n=>{const w=WRM[n],t=BR[n].a;BR[n].t=t;BR[n].a=w?+(.65*(w.w-50)*w.u/(w.u+.25)+.06*(BN[n]||0)+.4*t).toFixed(2):+(.4*t).toFixed(2)});
+// Picks recomendados por mapa (a: primeros/medios, l: last picks)
+const PRO={};Object.entries({"Dry Season": "Vince,Thunder Frogs,Nita,Mandy,Squeak,Brock,Gus,Byron,Meeple|Edgar,Melodie,Emz,Mortis", "Escondite": "Nita,Belle,Amber,Genio,Gray,Señor P,Brock,Piper,Leon,Max,Juju,Mandy|Mortis,Gray,Spike,Squeak,Nani", "Layer Cake": "Brock,Mandy,Nita,Lou,Señor P,Berry,Surge,Willow,Rico,Gray,Squeak,Griff,Mico|Juju,Shade,Nani,Edgar", "Tiroteo estelar": "Thunder Frogs,Vince,Nita,Mandy,Brock,Mina,Angelo,Belle,Amber,Genio,Byron,Kaze,Spike|Mortis,Fang,Nani", "Palco central": "Emz,Chester,Gale,Amber,Squeak,Ruffs,Carl|Hank,Nori,Squeak,Shelly,Nita,Mico,El Primo", "Pinball Dreams": "Willow,Rico,Surge,Otis,Amber,Lumi,Gale,Stu,Melodie,Starr Nova,Pierce,Bea,Spike,Chester|Ziggy,Hank,Shade,Frank", "Campos furtivos": "Gale,Emz,Amber,Pierce,Bea,Rico,Spike,Otis,Bull,Willow|Hank,Shelly,El Primo", "Triple Dribble": "Willow,Larry y Lawrie,Barley,Surge,Amber,Rico,Chester,Moe,Lumi,Emz,Spike,Cordelius,Griff|Hank,Shade,Willow", "Spiraling Out": "Chester,Otis,Spike,Cordelius,Maisie,Bull,Mina,Gale,Griff,Willow,Meeple|Max,Mortis,Moe,Bo", "Pelota de playa": "Spike,Otis,Chester,Cordelius,Rico,Emz,Bull,Colt,Crow,Ruffs,Squeak|Mortis", "Doble filo": "Janet,Stu,Lou,Spike|Melodie,Alli,Mortis,Kit,Lily,Kenji,Shelly,Sandy", "Fuerte de gemas": "Janet,Stu,Gus,Otis,Amber,Colette,Chester,Bull,Sandy|Mortis,Alli,Frank", "Hard Rock Mine": "Gus,Rico,Surge,Señor P,Janet,Ruffs,Otis,Lumi,Bibi,Stu,Max|Melodie,Alli,Mortis", "Undermine": "Janet,Gus,Pierce,Charlie,Otis,Emz,Moe,Max|Alli,Melodie,Ash", "Bridge Too Far": "Angelo,Colt,Melodie,Eve,Crow,Kaze,Lola,Finx,Pierce|Brock,Lily,Otis", "Kaboom Canyon": "Melodie,Nori,Colette,Colt,Lou,Finx,Surge,Otis,Glowy,Lola,Griff,Amber|Penny,Lola", "Patata caliente": "Nita,Rico,Amber,Nori,Melodie,Surge,Otis,Maisie,Cordelius,Lumi,Berry,Colt|Spike,Bull,Griff,Melodie", "Refugio": "8-bit,Colt,Angelo,Pierce,Byron,Mandy,Penny,Melodie,Bea|Carl,Brock,Lily,Penny", "Dueling Beetles": "Spike,Mina,Meeple,Bo,Chester|Bull,Bibi,Mortis,Genio,Frank,Mina,Chuck", "Campo abierto": "Griff,Surge,Amber,Ruffs,Meeple,Bo|Frank,Mortis", "Estrategias paralelas": "Juju,Cordelius,Bull,Bibi,Hank|Shade,Surge,Lily,Trunk", "Ring of Fire": "Mina,Bea,Piper,Bo,Bull,Bibi,Lou,8-bit,Griff,Cosmo,Colette,Juju|Alli,Juju,Penny", "Belle's Rock": "Piper,Brock,Rico,Gus,Byron,Leon,Gray,R-t,Genio,Nani,Mandy|Sprout,Tick,Darryl,Edgar,Frank", "Fénix en llamas": "Belle,Brock,Squeak,Meeple,Leon,Crow,Genio,Gray,Mandy|R-t,Frank,Sprout,Darryl,Edgar", "New Horizons": "Brock,Genio,Leon,Alli,Mina,Gray,Angelo,Rico|Sprout,Frank,Kit,Darryl,Buster", "Out in the Open": "Angelo,Eve,Brock,Genio,Crow,Squeak,Byron,Gus,Pearl,Mandy|Kit,Lily,Mico,Penny,Alli,Edgar"}).forEach(([m,v])=>{const p=v.split('|');PRO[m]={a:p[0].split(','),l:p[1].split(',')}});
+
+// ---------- ROLES (de las guías: qué necesita cada modo y quién lo aporta) ----------
+const W=s=>{const o={};s.split(',').forEach(x=>{const p=x.split(':');o[p[0]]=+p[1]});return o};
+const TG={
+gemc:W('Janet:3,Stu:2.6,Gus:2.2,Max:1.6,Pierce:1.4,Charlie:1,Otis:1,Chester:1,Lou:1,Amber:.8,Colette:.8,Señor P:.8,Spike:.8,Gray:.6'),
+safe:W('Melodie:3,Nori:3,Chuck:3,Colette:2.4,Colt:2.4,8-bit:2.4,Bolt:2.2,Maisie:2,Nani:2,Piper:2,Brock:2,Berry:2,Angelo:1.6,Carl:1.6,Kaze:1.6,Crow:1.6,Lily:1.6,Nita:1.6,Mico:1.6,Mandy:1.6,Edgar:1.6,Belle:1.5,Penny:1.4,Bibi:1.4,Rico:1.4,Eve:1.2,Surge:1.2,Pierce:1.2,Otis:1,Cordelius:1,Lumi:1,Amber:1,Byron:1'),
+def:W('Otis:2,Cordelius:2,Lumi:2,Lou:2,Griff:2,Lola:1.8,Alli:1.8,Surge:1.6,Eve:1.6,Finx:1.5,Spike:1.5,Maisie:1.5,Belle:1.4,Angelo:1.2,Pierce:1.2,Max:1.2,Penny:1.2,Piper:1.2,Bea:1.2,Glowy:1,Gus:1,Colette:1'),
+press:W('Melodie:3,Alli:3,Mortis:2.6,Kit:2.6,Lily:2.4,Kenji:2.4,Mina:2.4,Edgar:2.4,Bibi:2.4,Ash:2,Nita:2,Starr Nova:2,Damian:2,Surge:2,Bull:2,Chuck:2,Chester:1.8,Hank:1.8,Leon:1.8,Fang:1.8,Shade:1.8,Stu:1.6,Jacky:1.6,Trunk:1.6,Rosa:1.6,Carl:1.6,Buzz:1.6,Darryl:1.6,Mico:1.6,El Primo:1.6,Frank:1.6,Colette:1.5,Cordelius:1.5,Gray:1.4,Juju:1.4,Griff:1.2,Janet:.8'),
+zone:W('Griff:3,Lou:2.6,8-bit:2.6,Cosmo:2.4,Colette:2.4,Spike:2.4,Frank:2.4,Bo:2.2,Mina:2,Bull:2,Gray:2,Meeple:2,Amber:2,Hank:2,Bea:1.8,Piper:1.8,Squeak:1.8,Surge:1.8,Emz:1.8,Juju:1.6,Penny:1.6,Chester:1.6,Trunk:1.6,Jacky:1.6,Ruffs:1.6,Rosa:1.6,Chuck:1.6,Bibi:1.4,Darryl:1.4,Mortis:1.4'),
+goal:W('Willow:3,El Primo:2.4,Bull:2.2,Shelly:2,Hank:2,Surge:2,Bibi:2,Darryl:2,R-t:1.8,Frank:1.6,Chester:1.6,Cordelius:1.6,Mortis:1.6,Shade:1.6,Rosa:1.6,Trunk:1.6,Jacky:1.6,Rico:1.4,Colt:1.4,Spike:1.4,Kit:1.4,Otis:1.4,Larry y Lawrie:1.2,Amber:1.2,Stu:1.2,Emz:1.2'),
+wb:W('Brock:3,Colt:2.6,Griff:2.4,Shelly:2,Bull:2,Frank:2,Dynamike:2,Ruffs:2,Piper:1.6,Pearl:1.6,Amber:1.6,El Primo:1.6,Sprout:1.4,Mico:1.4,Darryl:1.2,Barley:1,Bo:1,Gale:1'),
+wl:W('Señor P:2.4,Berry:2,Rico:2,Willow:2,Gray:1.8,Genio:1.8,Surge:1.6,Moe:1.6,Lumi:1.6,Ruffs:1.6,Angelo:1.4,Otis:1.4,Gus:1.2,Piper:1.2,Nani:1.2'),
+vis:W('Amber:3,Gale:2.4,Bo:2.4,Chester:2.2,Squeak:2.2,Genio:2.2,Emz:2,Otis:2,Brock:1.6,Byron:1.6,Ruffs:1.6,Mico:1.6,Colette:1.6,Lumi:1.6,8-bit:1.6,Belle:1.6,Moe:1.4,Bea:1.4,Pierce:1.4,Crow:1.4,Meeple:1.4,Spike:1.2,Nani:1.2,Piper:1'),
+blue:W('Mina:3,Kaze:3,Mortis:2.4,Edgar:2.4,Angelo:2.2,Leon:2.2,Lily:2.2,Kit:2.2,Pearl:2,Fang:2,Mico:2,Jacky:1.8,Genio:1.8,Darryl:1.8,Bibi:1.8,Melodie:1.8,Nita:1.6,Stu:1.6,Gray:1.6,Damian:1.6'),
+anti:W('Shelly:2.6,Frank:2.6,Darryl:2.4,Lou:2.4,Gale:2.4,Chester:2.4,Spike:2.4,Surge:2.4,Cordelius:2.2,Otis:2,Colette:1.8,El Primo:1.8,Bull:1.8,Hank:1.6,Chuck:1.6,Doug:1')};
+const CLS={rng:{M:2.6,R:1.4,C:1.6},anti:{D:2.2,T:1.6},wl:{R:1.8}};
+function rw(t,n){const c=BR[n].c;let v=(TG[t]&&TG[t][n])||0;const d=CLS[t]&&CLS[t][c];if(d>v)v=d;if(t=='wl'){const b=(TG.wb[n]||0)*.9;if(b>v)v=b}return v}
+const LB={rng:'alcance',anti:'respuesta a tanques/asesinos',wl:'romper o cruzar muros',press:'presión/remontada',blue:'movilidad (estrella azul)',gemc:'gem carrier',vis:'visión de arbustos',safe:'daño a la caja',def:'defensa',goal:'anotador',zone:'control de zona',wb:'rompemuros'};
+// Necesidades por modo: t=rol, k=cuántos, w=peso
+const REQ={
+knockout:[{t:'rng',k:1,w:3},{t:'anti',k:1,w:2.4},{t:'wl',k:1,w:2},{t:'press',k:1,w:1.2}],
+bounty:[{t:'rng',k:1,w:3},{t:'anti',k:1,w:2.2},{t:'wl',k:1,w:1.8},{t:'blue',k:1,w:1.4}],
+gemgrab:[{t:'gemc',k:1,w:4},{t:'press',k:1,w:3},{t:'vis',k:1,w:2},{t:'anti',k:1,w:1.5}],
+heist:[{t:'safe',k:2,w:4.5},{t:'def',k:1,w:2.5}],
+brawlball:[{t:'goal',k:1,w:3.2},{t:'anti',k:1,w:3},{t:'vis',k:1,w:1.2}],
+hotzone:[{t:'zone',k:1,w:3.4},{t:'wb',k:1,w:2.4},{t:'anti',k:1,w:2},{t:'press',k:1,w:1.2}]};
+const MAPX={
+'Estrategias paralelas':[{t:'press',k:1,w:3.2},{t:'wl',k:1,w:2.6}],
+'Ring of Fire':[{t:'zone',k:2,w:3.2},{t:'press',k:1,w:2.4}],
+'Dueling Beetles':[{t:'wb',k:1,w:3}],
+'Doble filo':[{t:'vis',k:1,w:2.6}],
+'Layer Cake':[{t:'wl',k:1,w:3}],
+'New Horizons':[{t:'wl',k:1,w:3}],
+'Belle\'s Rock':[{t:'wl',k:1,w:2.6}],
+'Campos furtivos':[{t:'vis',k:2,w:2.6}],
+'Palco central':[{t:'vis',k:2,w:2.6}]};
+const KM=1.2;
+let RQ=[],ORD=[],ORDM=[];const SC={};
+
+const TIPS={
+'Tiroteo estelar':'Mapa de snipers (Thunder Frogs, Vince, Nita, Mandy, Brock). Mina o Kaze toman la estrella azul y Angelo usa el agua. No vayas con 3 snipers: lleva uno con vida que empuje el carril. Si no tienes last pick, ten respuesta a lanzadores/asesinos.',
+'Layer Cake':'Cuesta ir de snipers: hay muchos muros y pasto. Necesitas algo que cruce muros (Mr. P, Berry, Surge, Rico, Gray, Willow, Lou) para recuperar ventaja. El last pick (Nani, Shade, Juju) es muy fuerte: no lo regales.',
+'Escondite':'Nita es muy fuerte aquí (presión sin acertar). Mezcla alcance (Belle, Amber, Genio, Piper, Angelo) con uno de vida que empuje la izquierda (Gray, Genio, Mr. P) y algo que frene el lado derecho a través de muros. No todo son snipers. Last pick contra lanzadores: Mortis, Gray.',
+'Dry Season':'Vince, Thunder Frogs, Nani y Mandy mandan. Si vas con frágiles (Nani, Mandy, Nita, Brock) lleva algo agresivo (Melodie, Emz, Mortis) o banea/counterea a Edgar. Squeak cierra rotaciones y Brock rompe muros.',
+'Doble filo':'Mucho arbusto y remontadas. Gem carrier: Janet (la mejor), Stu o Gus. Un controlador/dañador con visión por la izquierda y uno de presión por la derecha (Melodie, Alli, Mortis, Kit con hiper). Last picks: Lily, Kenji, Mortis, o Shelly/Sandy si traen tanque o Tara.',
+'Fuerte de gemas':'Cuesta conservar gemas: gem carrier que escape (Janet, Stu, Gus). Un brawler de presión sí o sí. Otis, Amber, Colette o Chester sirven de medio. Bull rinde si no hay mucho agresivo. Last picks: Mortis, Alli y Frank si el rival tiene poco daño.',
+'Hard Rock Mine':'Carriles marcados: medio con rango (Gus, Janet) y laterales agresivos (Rico, Surge, Mr. P). Controla la salida enemiga. Ruffs, Lumi y Otis asoman sobre muros. Last pick que se meta en arbustos enemigos (Melodie, Alli, Mortis).',
+'Undermine':'Gana quien domina el primer enfrentamiento: rango para el carril y alguien fuerte en arbustos (Otis, Moe, Emz). Gem carrier como 2.º–5.º pick (Pierce, Gus, Janet, Charlie, Max). Presión: Alli, Melodie, Ash.',
+'Belle\'s Rock':'Mejor mapa de lanzadores (Sprout y Tick dominan; Darryl y Edgar como last pick). Si los dejas libres necesitas rompemuros, presión sobre lanzadores o uno propio. Banea Edgar/Darryl si vas con Nani o Mandy. Híbridos con vida (Genio, Gus, Gray) y no juntes Piper con otro sniper.',
+'Fénix en llamas':'Mucho arbusto y espera: un error define el ritmo. El last pick pesa (Sprout, Darryl, Edgar). Scout/sniper en el medio (Genio, Piper, Gray), uno semi agresivo y cuida a Edgar. Belle, Brock o Squeak ayudan con visión.',
+'New Horizons':'Piedra-papel-tijera: sin algo que rompa o cruce muros (Gray, Angelo, Nani, Rico, Brock) te hacen last pick de lanzador, Alli o Darryl. Snipers más presión (Ollie, Mina). Last picks buenos: Frank, Kit.',
+'Out in the Open':'El mejor mapa de Noqueo: snipers dominan, pero cuidado con Alli y Edgar de last pick y con dos snipers de medio. Rompe el muro trasero (Piper, Brock, súper de Pearl), usa el agua (Angelo, Eve, Nani) y empuja con vida (Pearl, Mina, Leon). Mandy sirve en todos los Noqueo.',
+'Bridge Too Far':'Errores típicos: 3 snipers y Brock temprano (Brock solo de last pick). Melodie es first pick excelente; Vince no funciona aquí. Necesitas daño a la caja y algo de defensa (Lola, Finx, Alli, Lou, Eve, Otis). Dos snipers sí, tres no.',
+'Kaboom Canyon':'1–2 de daño a caja (Melodie, Nori, Colette, Colt), un híbrido defensor (Lou, Finx, Surge, Otis, Glowy, Angelo) y un flex al final: Lola es de las mejores y Griff abre muros y es difícil de empujar.',
+'Patata caliente':'Carrera de caja: presión constante (Melodie, Nori). Vince no. O rompes el mapa (Colt) o usas los muros (Berry). Defensores que atacan: Otis, Maisie, Cordelius, Lumi. Bull con los buffs es casi inmortal.',
+'Refugio':'8-bit, Colt y Angelo son muy fuertes; Pierce y Byron en medio. Ruffs de first pick fue un error: hay mucho agresivo. Los last picks (Carl, Brock) preocupan poco: prioriza el mejor daño a caja.',
+'Palco central':'Lleva 2 brawlers buenos con visión (proyectiles múltiples o que destruyen pasto, como Amber), un dañador que presione (Emz, Chester, Gale) y uno que anote. Un carril izquierdo, uno derecho y el tercero crea presión. Apoyos mejor al final. Last pick fuerte: Hank, Nori, Squeak.',
+'Pinball Dreams':'Mapa que favorece mucho al last pick. Willow como first pick te evita counters duros. Rico y Surge (salta muros) son muy fuertes. Dañadores de mid: Otis, Amber, Lumi, Gale. Presión: Stu, Melodie, Starr Nova. Last pick: Ziggy, Hank, Shade.',
+'Campos furtivos':'Parecido a Palco central: necesitas visión, uno con alcance, uno que dure en los arbustos (Gale o Emz sobre Spike o Rico, que son frágiles) y uno de presión. Cuidado con el last pick rival: puede entrar un asesino, controlador o Hank.',
+'Triple Dribble':'Los lanzadores son estándar (Willow, Larry y Lawrie, Barley) porque se defienden de los agresivos. Surge es first pick fortísimo y Amber molesta mucho. Añade un dañador que pique alrededor de muros (Rico, Chester, Moe, Lumi). La presión no es obligatoria.',
+'Spiraling Out':'Chester, Otis, Spike, Cordelius y Maisie dan solidez de first pick. Bull se mueve bien por los muros; Mina y Gale rinden. Griff o Ruffs si quieres romper. Willow o Meeple al final; Max, Mortis, Moe y Bo controlan bien el mapa.',
+'Pelota de playa':'Spike, Otis y Chester no fallan; Cordelius contra tanques; Rico y Emz aprovechan los muros. Squeak dispersa. Mortis si el rival lleva lanzador. Bibi no de first pick (Gale, Chester y Otis la anulan).',
+'Dueling Beetles':'Mapa del last pick (lanzadores/controladores): o preparas tu last pick o no le regalas uno gratis al rival. Lleva rompemuros y algo agresivo (Mina). Aguantan en medio: Spike, Mina, Meeple (su gadget cierra la entrada), Bo. Frank si no hay antitanque.',
+'Campo abierto':'Ruffs/rompemuros primero para abrir el mapa; Surge y Amber en medio; Griff funciona en todas las posiciones. Cuidado con el last pick rival: ten rompemuros y agresivo.',
+'Estrategias paralelas':'Necesitas dos cosas sí o sí: un defensor que cruce muros y un asesino ofensivo que presione la zona aunque lo counteren. Lanzadores sólidos. Juju, Hank, Doug, Trunk, Kenji. Ojo con el last pick.',
+'Ring of Fire':'Controla los arbustos enemigos y ganas. Dos en el medio (8-bit, Griff, Cosmo, Colette, Mina), uno que pinche por detrás (Bo, Bull, Bibi, Mortis) y un last pick que counterea. Juju y Alli son muy usados por los pros aquí.'};
+const TM={knockout:'(Aplica Caza estelar/Noqueo) Un tirador y un agresivo. No vayas con 3 tiradores. Lleva algo que rompa o cruce muros para recuperar ventaja. Si Edgar no está baneado, ten counter o elige a Edgar.',bounty:'Un tirador y un agresivo con movilidad para la estrella azul. No 3 snipers. Algo que cruce muros.',gemgrab:'Gem carrier en el medio, un brawler de presión con hiper para remontar y un controlador con visión.',heist:'Prioriza daño a la caja: al menos 2 con daño y un defensor. Nunca 3 defensores.',brawlball:'Equilibra antitanque, anotador y visión. Evita 3 dañadores o 3 controladores.',hotzone:'Zonero fuerte, rompemuros y un antitanque con control.'};
+
+// ---------- MOTOR ----------
+const other=s=>s=='B'?'R':'B';
+const S={mode:'knockout',map:MODES.knockout[1],mine:'B',first:'B',me:0,col:false,only:false,picks:Array(6).fill(null),bans:new Set(),ban:false,q:'',cf:''};
+const seq=()=>{const f=S.first,o=other(f);return[f,o,o,f,f,o]};
+const teamOf=(p,side)=>{const q=seq();return p.filter((x,i)=>x&&q[i]==side)};
+const myIdx=()=>seq().map((x,i)=>x==S.mine?i:-1).filter(i=>i>=0)[S.me];
+const $=id=>document.getElementById(id);
+function reqs(){const b={};(REQ[S.mode]||[]).forEach(r=>b[r.t]=r);(MAPX[S.map]||[]).forEach(r=>b[r.t]=r);return Object.values(b)}
+const base=b=>{let v=BR[b].a+mt(b);const x=MS[S.map]&&MS[S.map][b];if(x!=null)v+=(x-BR[b].a)*.5;return v};
+const mapB=n=>{const p=PRO[S.map];return p&&p.a.includes(n)?1.2:0};
+function statRaw(n){return base(n)+(MB[S.mode][BR[n].c]||0)+mapB(n)}
+function prep(){RQ=reqs();const pot={};NAMES.forEach(n=>{SC[n]=statRaw(n);pot[n]=SC[n]+RQ.reduce((s,r)=>s+r.w*Math.min(1,rw(r.t,n)/2.2)/r.k*.5,0)});ORD=NAMES.filter(n=>!S.bans.has(n)).sort((a,b)=>pot[b]-pot[a]);ORDM=ORD.filter(n=>MINE.has(n))}
+function classM(ca,ce){let v=CM[ca][ce];const o=OPEN.has(S.map),c=CLOSED.has(S.map);if(ca=='M'&&ce=='R')v+=o?1:c?-1:0;if(ca=='R'&&ce=='M')v+=o?-1:c?1:0;return v*1.5}
+function mm(a,e){return CT[a]&&CT[a].includes(e)?4:CT[e]&&CT[e].includes(a)?-4:classM(BR[a].c,BR[e].c)}
+function cover(team,t,k){const a=team.map(n=>rw(t,n)).sort((x,y)=>y-x);let s=0;for(let i=0;i<k;i++)s+=a[i]||0;return Math.min(1,s/(k*2.2))}
+function roleScore(team){let s=0;for(const r of RQ)s+=r.w*cover(team,r.t,r.k);return s}
+function stack(t){const c={};t.forEach(n=>{const k=BR[n].c;c[k]=(c[k]||0)+1});let s=0;for(const k in c)if(c[k]>1)s-=(c[k]-1)*2;if((c.M||0)>=3)s-=3;if((c.T||0)>=2)s-=2;if((c.R||0)>=2)s-=2.5;if((c.A||0)>=3)s-=3;return s}
+// debilidades explotables: lanzador sin rompemuros rival, tanque/asesino sin antitanque rival
+function exploit(A,B,sc){if(!sc)return 0;const noWB=!B.some(e=>rw('wb',e)>=1.6),noAT=!B.some(e=>rw('anti',e)>=2);let s=0;A.forEach(n=>{const c=BR[n].c;if(c=='R'&&noWB)s+=2;if(c=='T'&&noAT)s+=1.5;if(c=='A'&&noAT)s+=1});return s*sc}
+function parts(A,B){let meta=0,cnt=0;A.forEach(n=>meta+=SC[n]);B.forEach(n=>meta-=SC[n]);const rol=roleScore(A)-roleScore(B),cmp=stack(A)-stack(B);A.forEach(a=>B.forEach(e=>cnt+=mm(a,e)));cnt*=KM;const ex=exploit(A,B,1)-exploit(B,A,1);return{meta,rol,cmp,cnt,ex,d:meta+rol+cmp+cnt+ex}}
+const pct=d=>Math.round(Math.min(73,Math.max(27,100/(1+Math.exp(-d*.03)))));
+// conocimiento de orden de picks (guías): first/last pick, excepciones de mapa
+function ordAdj(n,j){const c=BR[n].c,p=PRO[S.map];let s=0;
+ if(p&&p.l.includes(n))s+=j==5?2.2:(j<3?-.8:.5);
+ if(j==0){if(c=='R'&&!RFIRST.has(S.map))s-=3;if(c=='T')s-=S.mode=='brawlball'?.5:1.5;if(c=='A')s-=1}
+ if(j<5){if(S.mode=='heist'&&n=='Brock')s-=3;if(n=='Vince'&&(S.map=='Bridge Too Far'||S.map=='Patata caliente'))s-=j<3?2.5:1;if(n=='Bibi'&&j<2)s-=1.5}
+ return s}
+function qgain(n,team,en,j,rs0,st0){const t2=team.concat(n);let g=SC[n]+roleScore(t2)-rs0+stack(t2)-st0;const sc=en.length/3;for(const e of en)g+=KM*mm(n,e);if(sc){g+=exploit([n],en,sc);g-=exploit(en,t2,t2.length/3)-exploit(en,team,team.length/3)}return g+ordAdj(n,j)}
+function rankQuick(team,en,j,used,mr,k){const ord=mr?ORDM:ORD,c=new Set();let cnt=0;for(const n of ord){if(used.has(n))continue;c.add(n);if(++cnt>=34)break}
+ en.forEach(e=>(CTR[e]||[]).forEach(x=>{if(BR[x]&&!S.bans.has(x)&&!used.has(x)&&(!mr||MINE.has(x)))c.add(x)}));
+ const rs0=roleScore(team),st0=stack(team),out=[];c.forEach(n=>out.push({n,g:qgain(n,team,en,j,rs0,st0)}));out.sort((a,b)=>b.g-a.g);return k?out.slice(0,k):out}
+// simula el resto del draft: cada equipo elige lo mejor para sí (tú, solo entre tus brawlers)
+function rollout(p0,side,hide){const q=seq(),p=p0.slice(),used=new Set(p.filter(Boolean)),my=myIdx();
+ for(let j=0;j<6;j++){if(p[j])continue;const s=q[j];let view=p;if(hide!=null&&j<hide){view=p.slice();view[hide]=null}
+  const r=rankQuick(teamOf(view,s),teamOf(view,other(s)),j,used,j==my,1);if(!r.length)continue;p[j]=r[0].n;used.add(r[0].n)}
+ return{d:parts(teamOf(p,side),teamOf(p,other(side))).d,p}}
+function why(n,team,en,p,idx){const q=seq(),a=[],b=[],c=[],d=[];
+ en.forEach(e=>{const m=mm(n,e);if(m>=4)a.push('🎯 counter de '+e);else if(m<=-4)a.push('✖ lo counterea '+e)});
+ if(en.length){if(BR[n].c=='R'&&!en.some(e=>rw('wb',e)>=1.6))a.push('🎯 el rival no rompe muros');if(BR[n].c=='T'&&!en.some(e=>rw('anti',e)>=2))a.push('🎯 el rival no tiene antitanque')}
+ p.forEach((x,i)=>{if(x&&i>idx&&q[i]!=q[idx]&&mm(x,n)>=4)b.push('⚠ podrían responder con '+x)});
+ RQ.forEach(x=>{if(cover(team.concat(n),x.t,x.k)-cover(team,x.t,x.k)>.15)c.push('🧩 aporta '+LB[x.t])});
+ const pr=PRO[S.map];if(pr&&pr.a.includes(n))d.push('🎓 recomendado en el mapa');const w=WRM[n];if(w)d.push(w.w+'% victorias');
+ return a.concat(b,c,d)}
+function suggest(idx,mineOnly){const q=seq(),side=q[idx],used=new Set(S.picks.filter(Boolean));
+ const cand=NAMES.filter(n=>!used.has(n)&&!S.bans.has(n)&&(!mineOnly||MINE.has(n)));
+ const team=teamOf(S.picks,side),en=teamOf(S.picks,other(side));
+ return cand.map(n=>{const p=S.picks.slice();p[idx]=n;const r=rollout(p,side,idx),sc=r.d+ordAdj(n,idx);return{n,s:sc,pct:pct(sc),p:r.p,rs:why(n,team,en,r.p,idx)}}).sort((a,b)=>b.s-a.s).slice(0,5)}
+function threats(){const q=seq(),o=other(S.mine),j=q.findIndex((x,i)=>x==o&&!S.picks[i]);if(j<0)return null;
+ const used=new Set(S.picks.filter(Boolean)),team=teamOf(S.picks,o),en=teamOf(S.picks,S.mine);
+ const r=rankQuick(team,en,j,used,false,3);return{j,list:r.map(x=>{const w=en.filter(e=>mm(x.n,e)>=4);return{n:x.n,why:w.length?'counter de '+w.join(', '):(PRO[S.map]&&PRO[S.map].l.includes(x.n)?'last pick fuerte del mapa':'fuerte en este mapa')}})}}
+function swapHint(idx,top){if(!top)return'';const q=seq(),n=top.n,lt=BR[n].c=='A'||BR[n].c=='R'||(PRO[S.map]&&PRO[S.map].l.includes(n));
+ const earlier=q.some((x,i)=>i<idx&&x==S.mine&&!S.picks[i]),later=q.some((x,i)=>i>idx&&x==S.mine&&!S.picks[i]);
+ if(later&&lt)return'💡 '+n+' rinde más como último pick: pide cambiar de turno con un compañero para elegir después.';
+ if(earlier&&!lt&&SC[n]>=5)return'💡 '+n+' es un first pick sólido: si lo quieres, pide cambiar de turno para elegir antes de que te lo cierren.';return''}
+function banInfo(){const first=S.first==S.mine,p=PRO[S.map]||{a:[],l:[]};
+ const core=[...MINE].filter(n=>BR[n]).sort((a,b)=>SC[b]-SC[a]).slice(0,6);
+ return NAMES.map(n=>{const w=[];let s=SC[n]+.05*(BN[n]||0);const lt=BR[n].c=='A'||BR[n].c=='R';
+  if(first){if(p.l.includes(n)){s+=3;w.push('last pick fuerte del mapa')}else if(lt&&SC[n]>1){s+=1.2;w.push('asesino/lanzador (last pick)')}if(p.a.includes(n))s+=.6}
+  else{if(p.a.includes(n)){s+=2.4;w.push('first pick fuerte del mapa')}if(p.l.includes(n))s+=.6}
+  if((BN[n]||0)>=15)w.push('baneado '+BN[n]+'% en Legend+');
+  let th=0;core.forEach(c=>{if(mm(n,c)>=4)th+=1.2});th=Math.min(3,th);if(th>=1.2){s+=th;w.push('counter a tus picks')}
+  if(!MINE.has(n)){s+=1.2;w.push('no lo tienes')}else if(core.includes(n))s-=1.5;
+  return{n,s,w:w.slice(0,2)}}).sort((a,b)=>b.s-a.s).slice(0,6)}
+function proBan(){S.bans=new Set(banInfo().slice(0,3).map(x=>x.n));R()}
+function tg(n){S.bans.has(n)?S.bans.delete(n):S.bans.add(n);R()}
+
+let saved;try{saved=JSON.parse(localStorage.getItem('bdp_mine'))}catch(e){}
+const MINE=new Set(saved||'Damian,Piper,Rico,Maisie,Bolt,Colette,Hank,Shelly,Nita,Belle,Chuck,Meg,Brock,Gus,Surge,Buzz,Emz,Chester,Shade,Tick,Griff,Bibi,8-bit,Gale,Bull,Lumi,Rosa,Pierce,Najia,Bea,Carl,Poco,Darryl,Lou,Byron,Penny,Frank,Buster,Bonnie,Pearl,Clancy,Crow,El Primo,Bo,Señor P,Doug,Barley,Thunder Frogs,Alli,Glowy,Sprout,Mina,Dynamike,Meeple,Ash,Cordelius,Ollie,Starr Nova,Melodie,Kenji,Sandy,Eve,Janet,Finx,Mortis,Genio,Squeak,Kaze,Max,Mico,Wendy,Draco,Juju,Spike,Willow,Ziggy,Sirius,Gray'.split(','));
+
+// ---------- UI ----------
+const tile=n=>`<span class="tile" style="background:${CC[BR[n].c]}">${n.replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase()}</span>`;
+function setFirst(f){S.first=f;S.picks=Array(6).fill(null);R()}
+function reset(){S.picks=Array(6).fill(null);S.bans=new Set();R()}
+function undo(){for(let i=5;i>=0;i--)if(S.picks[i]){S.picks[i]=null;break}R()}
+function alertMsg(t){$('msg').textContent=t;setTimeout(()=>$('msg').textContent='',2500)}
+function pick(n){if(S.col){MINE.has(n)?MINE.delete(n):MINE.add(n);try{localStorage.setItem('bdp_mine',JSON.stringify([...MINE]))}catch(e){}return R()}
+ if(S.ban){S.bans.has(n)?S.bans.delete(n):S.bans.add(n);return R()}
+ const i=S.picks.findIndex(p=>!p);if(i<0||S.bans.has(n)||S.picks.includes(n))return;
+ if(i==myIdx()&&!MINE.has(n)){alertMsg(n+' no está en tu nivel 11');return}S.picks[i]=n;R()}
+function clr(i){for(let j=i;j<6;j++)S.picks[j]=null;R()}
+function planRow(team,title){const tt=team.length;return`<div class="lbl">${title}</div>`+RQ.map(r=>{const c=cover(team,r.t,r.k),who=team.filter(n=>rw(r.t,n)>=1.2).slice(0,2).join(', ');const ok=c>=.65;return`<span class="chip ${ok?'ok':'no'}">${ok?'✅':'⚠'} ${LB[r.t]}${who?': '+who:''}</span>`}).join('')}
+function enemyGaps(en){if(en.length<2)return'';const g=[];RQ.forEach(r=>{if(cover(en,r.t,r.k)<.5)g.push(`<span class="chip hit">🎯 sin ${LB[r.t]}</span>`)});
+ if(!en.some(e=>rw('wb',e)>=1.6))g.push('<span class="chip hit">🎯 sin rompemuros → entran lanzadores</span>');
+ if(!en.some(e=>rw('anti',e)>=2))g.push('<span class="chip hit">🎯 sin antitanque → entran tanques/asesinos</span>');return g.length?'<div class="lbl">Huecos del rival que puedes explotar</div>'+g.join(''):''}
+const fmt=v=>(v>=0?'+':'')+v.toFixed(1);
+function R(){prep();
+ $('modes').innerHTML=Object.keys(MODES).map(k=>`<button class="${S.mode==k?'on':''}" onclick="S.mode='${k}';S.map=MODES['${k}'][1];S.picks=Array(6).fill(null);R()">${MODES[k][0]}</button>`).join('');
+ $('maps').innerHTML=MODES[S.mode].slice(1).map(m=>`<button class="${S.map==m?'on':''}" onclick="S.map=this.dataset.m;R()" data-m="${m}">${m}</button>`).join('');
+ ['B','R'].forEach(x=>{$('m'+x).classList.toggle('on',S.mine==x);$('f'+x).classList.toggle('on',S.first==x)});
+ const q=seq(),act=S.picks.findIndex(p=>!p);
+ ['B','R'].forEach(t=>{let h=`<h3>${t=='B'?'🔵 Azul':'🔴 Rojo'}${S.mine==t?' (tú)':''}</h3>`;
+  q.forEach((x,i)=>{if(x!=t)return;const p=S.picks[i];
+   h+=`<button class="slot ${i==act?'act':''}" ${p?`onclick="clr(${i})"`:''}>${p?tile(p)+'<span>'+p+'<br><small>'+CL[BR[p].c]+'</small></span>':'<small>Pick #'+(i+1)+(i==act?' ← turno':'')+'</small>'}</button>`});
+  $('t'+(t=='B'?'b':'r')).innerHTML=h});
+ [0,1,2].forEach(i=>$('me'+i).classList.toggle('on',S.me==i));$('colB').classList.toggle('on',S.col);$('onlyB').classList.toggle('on',S.only);
+ $('cnt').textContent=MINE.size;
+ const mineT=teamOf(S.picks,S.mine),enT=teamOf(S.picks,other(S.mine)),mc=S.mine=='B'?'var(--bl)':'var(--rd)',oc=S.mine=='B'?'var(--rd)':'var(--bl)';
+ const pj=rollout(S.picks.slice(),S.mine,null),pm=pct(pj.d),po=100-pm;
+ $('proj').innerHTML=`<div class="note" style="margin:8px 0 4px">${act<0?'Resultado estimado':'Proyección: el resto del draft simulado con la mejor respuesta de cada equipo'}</div><div class="bar" style="height:26px"><div style="width:${pm}%;background:${mc}">Tú ${pm}%</div><div style="width:${po}%;background:${oc}">${po}%</div></div>`;
+ $('planCard').innerHTML='<h2>🧩 Roles que pide este modo/mapa</h2>'+planRow(mineT,'Tu equipo')+(enT.length?planRow(enT,'Rival'):'')+enemyGaps(enT);
+ if(act<0){$('sugCard').style.display='none';
+  const br=parts(mineT,enT),mp=pct(br.d),rows=[['Fuerza en el meta y el mapa',br.meta],['Roles del modo',br.rol],['Composición (clases repetidas)',br.cmp],['Counters entre brawlers',br.cnt],['Debilidades explotadas',br.ex]];
+  const pairs=[];mineT.forEach(a=>enT.forEach(e=>{const m=mm(a,e);if(m>=4)pairs.push('✔ '+a+' counterea a '+e);else if(m<=-4)pairs.push('✖ '+e+' counterea a '+a)}));
+  const gaps=RQ.filter(r=>cover(mineT,r.t,r.k)<.65).map(r=>LB[r.t]);
+  $('result').style.display='block';
+  $('result').innerHTML=`<h2>Probabilidad de ganar</h2><div class="bar"><div style="width:${mp}%;background:${mc}">Tú ${mp}%</div><div style="width:${100-mp}%;background:${oc}">${100-mp}%</div></div>
+  ${rows.map(r=>`<div class="br"><span>${r[0]}</span><b class="${r[1]>=0?'p':'n'}">${fmt(r[1])}</b></div>`).join('')}
+  ${pairs.length?'<p class="note" style="margin:8px 0 0">'+pairs.join(' · ')+'</p>':''}
+  <p class="note" style="margin:8px 0 0">${gaps.length?'⚠ A tu equipo le falta: '+gaps.join(' · '):'✅ Composición equilibrada para este modo.'}</p>
+  <p style="margin:10px 0 0"><b>Tu equipo (${S.mine=='B'?'Azul':'Rojo'}): ${mp}%</b> — ${mp>=58?'ventaja clara. Juega a tu composición.':mp>=50?'draft ligeramente favorable.':mp>=42?'draft parejo/difícil: gana con coordinación.':'draft complicado: juega seguro y busca errores rivales.'}</p>`}
+ else{$('result').style.display='none';$('sugCard').style.display='block';const t=S.mine,mi=myIdx();
+  const idx=q[act]==t?act:(S.picks[mi]?q.findIndex((x,i)=>x==t&&!S.picks[i]):mi);
+  if(idx<0||idx===undefined){$('sugT').textContent='Tu equipo ya eligió';$('sug').innerHTML='<div class="note">Registra los picks del rival.</div>'}
+  else{const me=idx==mi,sg=suggest(idx,me),live=idx==act;
+  $('sugT').textContent=(me?(live?'✅ Tu turno':'⏳ Tu pick'):'🤝 Para tu compañero')+' · pick #'+(idx+1)+(me?' · solo tus nivel 11':'');
+  $('sug').innerHTML=(live?'':'<div class="note" style="margin-bottom:6px">Vista previa: registra primero los picks anteriores (turno actual: #'+(act+1)+').</div>')+sg.map(s=>`<button class="sug ${live?'':'dis'}" data-n="${s.n}" ${live?'onclick="pick(this.dataset.n)"':''}>${tile(s.n)}<span><b>${s.n}</b> <span class="pill">${CL[BR[s.n].c]}</span>${!me&&MINE.has(s.n)?' <span class="pill">lo tienes</span>':''}<div class="rs">${s.rs.slice(0,4).join(' · ')}</div></span><span class="sc">~${s.pct}%</span></button>`).join('');
+  const h=swapHint(idx,sg[0]);if(h)$('sug').innerHTML+='<div class="hint">'+h+'</div>';
+  if(sg[0]){const fut=sg[0].p.map((x,i)=>x&&i>idx&&!S.picks[i]?(q[i]==S.mine?'🤝 ':'⚔ ')+x:'').filter(Boolean);if(fut.length)$('sug').innerHTML+='<div class="note" style="margin-top:4px">Resto probable si eliges '+sg[0].n+': '+fut.join(' · ')+'</div>'}}
+  const th=threats();$('thr').innerHTML=th&&th.list.length?'<div class="lbl">⚠ Podrían contestarte en el pick #'+(th.j+1)+' del rival</div>'+th.list.map(x=>`<span class="chip no">${x.n}: ${x.why}</span>`).join(''):''}
+ $('banB').classList.toggle('on',S.ban);
+ $('banTip').innerHTML=S.first==S.mine?'Tienes first pick: banea los last picks fuertes (lanzadores, asesinos).':'El rival tiene first pick: banea lo más roto del mapa.';
+ const tp=TIPS[S.map]||TM[S.mode];$('tipCard').style.display=tp?'block':'none';$('tipCard').innerHTML=tp?'<h2>🎓 Claves del pro</h2><div style="font-size:13px">'+tp+'</div><div class="note" style="margin-top:6px">🧩 Roles clave: '+RQ.map(r=>LB[r.t]+(r.k>1?' ×'+r.k:'')).join(' · ')+'</div>':'';
+ $('turns').innerHTML='Tu equipo: <b>'+(S.mine=='B'?'🔵 Azul':'🔴 Rojo')+'</b> · Primer pick: '+(S.first=='B'?'🔵':'🔴')+' · Tus picks: <b>'+q.map((x,i)=>x==S.mine?'#'+(i+1):'').filter(Boolean).join(', ')+'</b>'+(act>=0?' · Turno actual: #'+(act+1)+' '+(q[act]=='B'?'🔵':'🔴')+(q[act]==S.mine?' (tú)':' (rival)'):'');
+ $('banG').innerHTML=Object.entries(BN).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([n,p])=>`<button class="${S.bans.has(n)?'on':''}" data-n="${n}" onclick="tg(this.dataset.n)">${n} ${p}%</button>`).join('');
+ $('banList').innerHTML=banInfo().map(x=>`<button class="banb ${S.bans.has(x.n)?'on':''}" data-n="${x.n}" onclick="tg(this.dataset.n)">${x.n}${MINE.has(x.n)?'':' 🔒'}<small>${x.w.join(' · ')}</small></button>`).join('');
+ $('cls').innerHTML=['',...O.split('')].map(c=>`<button class="${S.cf==c?'on':''}" onclick="S.cf='${c}';R()">${c?CL[c]:'Todos'}</button>`).join('');
+ G()}
+function G(){const u=new Set(S.picks.filter(Boolean)),q=S.q.toLowerCase();
+ $('grid').innerHTML=NAMES.filter(n=>(!S.only||MINE.has(n))&&(!S.cf||BR[n].c==S.cf)&&n.toLowerCase().includes(q)).map(n=>`<button class="g ${u.has(n)?'used':''} ${S.bans.has(n)?'ban':''} ${MINE.has(n)?'':'locked'}" onclick="pick(this.dataset.n)" data-n="${n}">${tile(n)}<span>${n}</span></button>`).join('')}
+R();
+</script>
+</body>
+</html>
